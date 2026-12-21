@@ -1,0 +1,30 @@
+{
+  "name": "html-to-elementor",
+  "version": "1.0.0",
+  "description": "Convert any HTML file into a 100% editable Elementor Flexbox Container JSON template. Installable as a skill for Claude Code, OpenAI Codex, and Antigravity.",
+  "type": "module",
+  "main": "./src/index.js",
+  "bin": {
+    "html-to-elementor": "./bin/cli.js"
+  },
+  "scripts": {
+    "convert": "node ./bin/cli.js convert",
+    "install-agents": "node ./install.js",
+    "uninstall-agents": "node ./uninstall.js",
+    "test": "node --test ./test/*.test.js"
+  },
+  "keywords": [
+    "html",
+    "elementor",
+    "wordpress",
+    "converter",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "agent-skill"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+*.elementor.json
+.DS_Store
+Thumbs.db

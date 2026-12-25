@@ -111,10 +111,13 @@ function main() {
     ? path.resolve(flags.output)
     : path.join(path.dirname(resolvedInput), `${baseName}.elementor.json`);
 
-  const { template, validation } = convertHtmlToElementor(html, {
+  const { template, validation, warnings } = convertHtmlToElementor(html, {
     title: flags.title || undefined,
     type: flags.type || 'page',
+    baseDir: path.dirname(resolvedInput),
   });
+
+  for (const w of warnings || []) console.warn(`Warning: ${w}`);
 
   if (!validation.valid) {
     console.error('Conversion produced validation warnings/errors:');

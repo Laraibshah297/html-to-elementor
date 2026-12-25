@@ -1,0 +1,3 @@
+@import url("style.css"); /* cycle must not loop */
+:root { --brand: #00aa00; }
+.lead { color: var(--brand); }

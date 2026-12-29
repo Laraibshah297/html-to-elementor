@@ -2,11 +2,12 @@
  * Main entry point for html-to-elementor conversion.
  */
 
-import { parseHtml, findFirst, findAll, getTrimmedText } from './html-parser.js';
+import { parseHtml, findFirst, getTrimmedText } from './html-parser.js';
 import { parseStylesheet } from './css-parser.js';
 import { resolveStylesForTree } from './style-resolver.js';
 import { buildElementorTemplate } from './elementor-builder.js';
 import { validateElementorJson } from './validator.js';
+import { collectDocumentCss } from './stylesheet-loader.js';
 
 export function convertHtmlToElementor(htmlString, options = {}) {
   if (typeof htmlString !== 'string' || !htmlString.trim()) {
@@ -20,11 +21,12 @@ export function convertHtmlToElementor(htmlString, options = {}) {
   const detectedTitle = titleNode ? getTrimmedText(titleNode) : '';
   const title = options.title || detectedTitle || 'Imported HTML Page';
 
-  // Extract all <style> blocks in document order
-  const styleNodes = findAll(dom, (n) => n.tag === 'style');
-  const combinedCss = styleNodes
-    .map((s) => (s.children || []).map((c) => c.value || '').join(''))
-    .join('\n');
+  // Collect <style> blocks, <link rel="stylesheet"> files and @import rules in
+  // document order. Linked files are only read when options.baseDir is given.
+  const { css: combinedCss, warnings } = collectDocumentCss(dom, {
+    baseDir: options.baseDir,
+    rootDir: options.rootDir,
+  });
 
   const stylesheet = parseStylesheet(combinedCss);
   resolveStylesForTree(dom, stylesheet);
@@ -42,6 +44,7 @@ export function convertHtmlToElementor(htmlString, options = {}) {
   return {
     template,
     validation,
+    warnings,
   };
 }
 

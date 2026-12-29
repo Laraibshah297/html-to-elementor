@@ -72,6 +72,8 @@ node bin/cli.js convert page.html -o my-template.elementor.json --title "SaaS La
 node bin/cli.js validate my-template.elementor.json
 ```
 
+Styles are read from inline `<style>` blocks, local `<link rel="stylesheet">` files and `@import` rules (paths are resolved relative to the HTML file). Remote stylesheets (`https://...`) and missing files are skipped, and the CLI prints a `Warning:` line for each so you know which styles are not in the template. When calling `convertHtmlToElementor()` from code, pass `{ baseDir }` to enable linked files; the result includes a `warnings` array.
+
 ---
 
 ## What Gets Converted to Native Editable Elementor Widgets?
